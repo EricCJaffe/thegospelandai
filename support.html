@@ -117,6 +117,8 @@
   if (pre.subject) form.subject.value = pre.subject.slice(0, 200);
   if (pre.description) form.description.value = pre.description.slice(0, 5000);
   const from = params.get('from');
+  const area = params.get('area');
+  if (area && [...form.category.options].some((o) => o.value === area)) form.category.value = area;
 
   const show = (msg) => { err.textContent = msg; err.hidden = !msg; };
 
