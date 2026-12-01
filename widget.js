@@ -87,6 +87,8 @@
     '.fb button{background:none;border:1px solid #334155;color:#94A3B8;border-radius:6px;padding:3px 8px;font-size:13px;cursor:pointer;line-height:1.4;transition:border-color .15s,color .15s}',
     '.fb button:hover{border-color:' + cfg.accent + ';color:#fff}',
     '.fb button:disabled{opacity:.4;cursor:default}',
+    '.report{display:inline-block;margin-top:6px;font-size:11px;color:#64748B;text-decoration:underline}',
+    '.report:hover{color:#fff}',
     '.fb .thanks{font-size:12px;color:#64748B}',
   ].join('\n');
   root.appendChild(style);
@@ -221,6 +223,22 @@
     fbDiv.appendChild(upBtn);
     fbDiv.appendChild(dnBtn);
     botEl.appendChild(fbDiv);
+
+    // "Report a problem" opens the Support Center on our site in a new tab,
+    // prefilled with this exchange (R-234). Nothing is filed until the person
+    // reviews it there and submits.
+    var report = document.createElement('a');
+    report.className = 'report';
+    report.textContent = 'Report a problem';
+    report.target = '_blank';
+    report.rel = 'noopener';
+    report.href = API_BASE + '/support.html?' + new URLSearchParams({
+      area: 'companion',
+      from: '/embed',
+      subject: 'Problem with a companion answer (embed)',
+      description: ('Question: ' + question + '\n\nAnswer: ' + finalAnswer).slice(0, 1500) + '\n\nWhat went wrong: ',
+    }).toString();
+    botEl.appendChild(report);
   }
 
   form.addEventListener('submit', function (e) {
