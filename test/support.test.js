@@ -49,3 +49,12 @@ test('a filled honeypot is refused silently', () => {
   assert.equal(v.ok, false);
   assert.equal(v.silent, true);
 });
+
+test('lengths count characters like the database, so emoji are not undercounted', () => {
+  const base = { subject: 'Broken link', priority: 'normal', category: 'other' };
+  // 6 emoji = 12 UTF-16 units but 6 characters: below the 10-character minimum.
+  assert.equal(validateTicket({ ...base, description: '😀😀😀😀😀😀' }).ok, false);
+  assert.equal(validateTicket({ ...base, description: '😀'.repeat(10) }).ok, true);
+  assert.equal(validateTicket({ ...base, subject: '😀'.repeat(200), description: 'long enough text' }).ok, true);
+  assert.equal(validateTicket({ ...base, subject: '😀'.repeat(201), description: 'long enough text' }).ok, false);
+});
