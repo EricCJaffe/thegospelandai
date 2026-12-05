@@ -4,7 +4,7 @@
 -- and notes back). Shape follows the BusinessOS support_tickets board, so the
 -- same status and priority words work in both tools.
 --
--- NOT APPLIED. The coordinator applies it to Supabase qlxpasbmzltfnyjxemnm.
+-- Applied 2026-12-05 to Supabase qlxpasbmzltfnyjxemnm via MCP apply_migration; ledger version 20261205215342.
 -- Safe to re-run.
 
 create table if not exists public.support_tickets (
