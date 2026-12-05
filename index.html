@@ -103,6 +103,8 @@
   .chat-feedback button:hover:not(:disabled) { border-color: #3B82F6; color: #E2E8F0; }
   .chat-feedback button:disabled { opacity: 0.5; cursor: default; }
   .chat-feedback .fb-thanks { font-size: 12px; color: #64748B; }
+  .fb-report { display: inline-block; margin-top: 8px; font-size: 12px; color: #64748B; text-decoration: underline; }
+  .fb-report:hover { color: #E2E8F0; }
 
   /* ENDORSEMENT */
   .endorsement { text-align: center; padding: 56px 40px; border-bottom: 1px solid #e5e7eb; }
@@ -335,6 +337,19 @@
         fb.appendChild(up);
         fb.appendChild(down);
         el.appendChild(fb);
+
+        // "Report a problem" opens the Support Center with this exchange filled
+        // in (R-234). Nothing is sent until the person reviews it and submits.
+        const report = document.createElement('a');
+        report.className = 'fb-report';
+        report.textContent = 'Report a problem';
+        report.href = '/support.html?' + new URLSearchParams({
+          area: 'companion',
+          from: '/',
+          subject: 'Problem with a companion answer',
+          description: ('Question: ' + question + '\n\nAnswer: ' + answer).slice(0, 1500) + '\n\nWhat went wrong: ',
+        }).toString();
+        el.appendChild(report);
 
         function send(rating) {
           up.disabled = true;
