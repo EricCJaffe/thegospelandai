@@ -76,3 +76,12 @@ test('the unsubscribe page only removes on a button press (POST), never on load'
   assert.match(html, /addEventListener\('click'/);
   assert.match(html, /method: 'POST'/);
 });
+
+test('an email rendered for a recipient carries that recipient\'s working unsubscribe link', async () => {
+  const { renderEmail } = await import('../lib/email-render.js');
+  const { WEEKLY_EMAILS } = await import('../content/weekly-emails.js');
+  const out = renderEmail(WEEKLY_EMAILS[0], { to: 'jordan.hale@example.com' });
+  const link = /Unsubscribe: (\S+)/.exec(out.text)[1];
+  assert.equal(verifyUnsubscribeToken(new URL(link).searchParams.get('t')), 'jordan.hale@example.com');
+  assert.ok(out.html.includes(new URL(link).searchParams.get('t')));
+});
