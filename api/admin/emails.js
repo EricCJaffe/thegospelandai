@@ -32,5 +32,7 @@ export default function handler(req, res) {
   }
   const email = WEEKLY_EMAILS.find((e) => String(e.week) === String(week));
   if (!email) return res.status(404).json({ error: 'No email for that week.' });
-  return res.status(200).json({ week: email.week, chapter: email.chapter, ...renderEmail(email) });
+  // Preview with a sample recipient so the footer shows the signed link a real
+  // send carries (renderEmail with `to`), not the bare page.
+  return res.status(200).json({ week: email.week, chapter: email.chapter, ...renderEmail(email, { to: 'preview@example.com' }) });
 }
