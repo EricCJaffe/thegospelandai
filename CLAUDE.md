@@ -86,6 +86,16 @@ Upstash is not configured, so a missing credential degrades to no limiting
 rather than to an outage. That is deliberate; know it before relying on the
 limit.
 
+## Support tickets (R-234)
+
+`support.html` → `POST /api/support` → `public.support_tickets` (this site's own
+board; migration `db/migrations/20261205215342_support_tickets.sql`). It is
+public (no accounts here), so it is IP rate limited (`checkSupportLimit`) and has a
+honeypot field; nothing is emailed. FSA OS reads the board: `ticket-sweep`
+mirrors open rows into `project_tickets`, and `fsa-ticket` (board
+`gospelandai.support_tickets`) writes status and `admin_notes` back. Status and
+priority words match the BusinessOS board.
+
 ## Security
 
 - `.env` is gitignored and holds five keys, including

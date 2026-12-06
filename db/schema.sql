@@ -132,3 +132,7 @@ alter table public.subscribers  enable row level security;
 alter table public.chat_logs    enable row level security;
 alter table public.feedback     enable row level security;
 alter table public.answer_cache enable row level security;
+
+-- 10. Support tickets: see db/migrations/20261205215342_support_tickets.sql
+--     (the Support Center board FSA OS reads, R-234). Kept in its own file so
+--     it can be applied on its own.
