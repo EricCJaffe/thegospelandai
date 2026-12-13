@@ -89,7 +89,7 @@ limit.
 ## Support tickets (R-234)
 
 `support.html` → `POST /api/support` → `public.support_tickets` (this site's own
-board; migration `db/migrations/20261201300000_support_tickets.sql`). It is
+board; migration `db/migrations/20261205215342_support_tickets.sql`). It is
 public (no accounts here), so it is IP rate limited (`checkSupportLimit`) and has a
 honeypot field; nothing is emailed. FSA OS reads the board: `ticket-sweep`
 mirrors open rows into `project_tickets`, and `fsa-ticket` (board
