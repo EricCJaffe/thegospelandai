@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thegospelandai.vercel.app/sitemap.xml
+Sitemap: https://www.thegospelandai.com/sitemap.xml
